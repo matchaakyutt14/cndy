@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Absensi Siswa | Glass Attendance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb orb-three"></div>
+  <main class="page">
+    <header class="topbar glass">
+      <a class="brand" href="#"><span class="brand-icon">✦</span><span>class<span class="brand-light">mate.</span></span></a>
+      <div class="top-note"><span class="live-dot"></span> Student attendance</div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SISTEM ABSENSI DIGITAL</p>
+        <h1>Halo, <span>semangat belajar!</span></h1>
+        <p class="hero-copy">Catat kehadiran siswa dengan mudah, rapi, dan praktis.</p>
+      </div>
+      <div class="date-chip glass"><span>◷</span><span id="todayLabel">Memuat tanggal...</span></div>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card glass"><div class="stat-icon purple">♧</div><div><p>Total catatan</p><strong id="totalCount">0</strong></div></article>
+      <article class="stat-card glass"><div class="stat-icon green">✓</div><div><p>Hadir</p><strong id="presentCount">0</strong></div></article>
+      <article class="stat-card glass"><div class="stat-icon orange">◷</div><div><p>Izin / Sakit</p><strong id="excuseCount">0</strong></div></article>
+      <article class="stat-card glass"><div class="stat-icon pink">−</div><div><p>Alpa</p><strong id="absentCount">0</strong></div></article>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel glass">
+        <div class="section-heading">
+          <div><p class="eyebrow">FORMULIR</p><h2>Tambah absensi</h2></div>
+          <span class="heading-mark">✧</span>
+        </div>
+        <form id="attendanceForm">
+          <label for="studentName">Nama siswa</label>
+          <div class="input-wrap"><span>♙</span><input id="studentName" type="text" placeholder="Masukkan nama lengkap" required maxlength="70"></div>
+
+          <div class="two-col">
+            <div><label for="studentClass">Kelas</label>
+              <select id="studentClass" required>
+                <option value="">Pilih kelas</option>
+                <option>X A</option><option>X B</option><option>X C</option>
+                <option>XI A</option><option>XI B</option><option>XI C</option>
+                <option>XII A</option><option>XII B</option><option>XII C</option>
+              </select>
+            </div>
+            <div><label for="attendanceDate">Tanggal</label><input id="attendanceDate" type="date" required></div>
+          </div>
+
+          <label>Status kehadiran</label>
+          <div class="status-options">
+            <label class="status-option"><input type="radio" name="status" value="Hadir" checked><span class="status-pill hadir"><i></i>Hadir</span></label>
+            <label class="status-option"><input type="radio" name="status" value="Izin"><span class="status-pill izin"><i></i>Izin</span></label>
+            <label class="status-option"><input type="radio" name="status" value="Sakit"><span class="status-pill sakit"><i></i>Sakit</span></label>
+            <label class="status-option"><input type="radio" name="status" value="Alpa"><span class="status-pill alpa"><i></i>Alpa</span></label>
+          </div>
+          <button class="save-button" type="submit"><span>Simpan absensi</span><span>↗</span></button>
+          <p class="form-hint">✦ Data tersimpan di browser perangkat ini.</p>
+        </form>
+      </section>
+
+      <section class="panel glass history-panel">
+        <div class="section-heading history-heading">
+          <div><p class="eyebrow">DATA KEHADIRAN</p><h2>Riwayat absensi</h2></div>
+          <span class="history-count" id="historyBadge">0 data</span>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari nama siswa..."></div>
+          <select id="classFilter" aria-label="Filter kelas"><option value="">Semua kelas</option>
+            <option>X A</option><option>X B</option><option>X C</option><option>XI A</option><option>XI B</option><option>XI C</option><option>XII A</option><option>XII B</option><option>XII C</option>
+          </select>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Nama siswa</th><th>Kelas</th><th>Tanggal</th><th>Status</th><th></th></tr></thead>
+            <tbody id="attendanceList"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState"><div class="empty-icon">✧</div><strong>Belum ada data absensi</strong><p>Catatan yang kamu simpan akan muncul di sini.</p></div>
+        </div>
+        <div class="history-footer"><span id="showingText">Menampilkan 0 data</span><button id="clearButton" class="clear-button" type="button">Hapus semua</button></div>
+      </section>
+    </section>
+    <footer>Made with <span>♥</span> for a better classroom · classmate.</footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
